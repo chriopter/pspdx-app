@@ -1,5 +1,7 @@
 # PSPDX
 
+[Standard](https://github.com/chriopter/pspdx) · [Catalog](https://github.com/chriopter/pspdx-catalog) · [Shelf](https://github.com/chriopter/pspdx-shelf)
+
 **PSP Download Index**
 
 Install and update homebrew directly on your PlayStation Portable, using the [PSPDX standard](https://chriopter.github.io/pspdx/).
