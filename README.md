@@ -19,20 +19,31 @@ Install and update homebrew directly on your PlayStation Portable with PSPDX. [S
 
 Extract `pspdx.zip` to your PSP, start PSPDX and browse by category, tag or source. Updates appear on their own. WPA2 needs ARK-5.
 
+**PPSSPP:** extract the same ZIP to the emulator's Memory Stick directory; no extra font needed.
+
+- **Install:** **Cross** on an app installs, **Circle** downloads in the background, **Square** cancels.
+- **Basket:** **Triangle** adds apps, *Download all* installs them. Running downloads appear here too.
+- **Find:** *Search* on the first page looks through names, authors, tags and descriptions; **SELECT** sorts any list by newest or name.
+- **Display:** 60 FPS by default; the first row under the wrench switches to a calmer 30 FPS.
+- **Tailscale:** add your auth key to `PSP/PSPDX/tunnel.txt`, then choose **Tailscale** under the gear.
+- **No Wi-Fi (PSP Street):** choose *USB cable* at first start and run the [USBNet](https://github.com/chriopter/pspkit-usbnet) gateway on your PC.
+
+<details>
+<summary><b>Setup details</b> · fonts, Tailscale, USBNet, network troubleshooting</summary>
+
 PPSSPP: extract the same ZIP to the emulator's Memory Stick directory. PSPDX
 carries a free replacement font in itself, so no firmware font or debug
 override needs to be installed. A real PSP uses its firmware font first; a
 `font.pgf` beside the EBOOT, as releases up to 1.1.4 shipped it, is used
 before the carried one.
 
-- **Install:** press **Cross** on an app. **Circle** keeps the download running in the background, **Square** cancels.
-- **Basket:** add apps with **Triangle**, then *Download all*. Running downloads are listed there too.
-- **Find:** *Search* on the first page looks through names, authors, tags and descriptions. **SELECT** sorts any list by newest or by name.
-- **Display:** 60 FPS by default; the first row under the wrench switches to a calmer 30 FPS mode.
-- **Tailscale:** put an auth key from the admin console (or the whole install command it shows) in `PSP/PSPDX/tunnel.txt`, then take the row **Tailscale** under the gear: the PSP joins the tailnet and the file is deleted. In a source's options, **Tailscale** on reaches it through the tunnel from any network. The row shows *On*; taking it again offers **Remove**.
-- **No Wi-Fi (PSP Street):** at its first start PSPDX asks whether to connect via Wi-Fi or the USB cable. *USB cable* installs the [USBNet](https://github.com/chriopter/pspkit-usbnet) plugin the package carries and turns it on. Run its gateway on a PC, plug in the cable, and in the connection dialog choose [New Connection] → Scan → "Hi-Speed USB" the first time. The row **USBNet** under the gear asks again later. Its preview appears under the explanation on the right.
+**Tailscale:** put an auth key from the admin console (or the whole install command it shows) in `PSP/PSPDX/tunnel.txt`, then take the row **Tailscale** under the gear: the PSP joins the tailnet and the file is deleted. In a source's options, **Tailscale** on reaches it through the tunnel from any network. The row shows *On*; taking it again offers **Remove**.
+
+**No Wi-Fi (PSP Street):** at its first start PSPDX asks whether to connect via Wi-Fi or the USB cable. *USB cable* installs the [USBNet](https://github.com/chriopter/pspkit-usbnet) plugin the package carries and turns it on. Run its gateway on a PC, plug in the cable, and in the connection dialog choose [New Connection] → Scan → "Hi-Speed USB" the first time. The row **USBNet** under the gear asks again later. Its preview appears under the explanation on the right.
 
 **Network settings won’t open in PSPDX or XMB?** A clean reinstall of official firmware 6.61 followed by ARK-5 fixed this on an affected PSP Street. Back up your data and follow the installation guide for your model.
+
+</details>
 
 Issues? [Tell us how it went](https://github.com/chriopter/pspdx-app/issues).
 
@@ -449,10 +460,10 @@ browse                  ->  writes nothing
 
 </details>
 
-## Development
-
 <details>
-<summary><b>Build and run</b> · Docker, PPSSPP</summary>
+<summary><b>Development</b> · build, code, tests, EBOOT media</summary>
+
+### Build and run
 
 #### Build
 
@@ -499,10 +510,7 @@ dev/start --mock      ->  the same against the local mock catalog
 | d-pad | arrow keys |
 | analog stick | I J K L |
 
-</details>
-
-<details>
-<summary><b>Code layout</b> · app, dev, tools</summary>
+### Code layout
 
 | Location | Responsibility |
 |---|---|
@@ -531,10 +539,7 @@ dev/start --mock      ->  the same against the local mock catalog
 | `dev/testdata/` | Input traces for the entropy screen |
 | `dev/tools/` | The EBOOT media scripts and the PSMF wrapper, for any PSP app's ICON1 and SND0 |
 
-</details>
-
-<details>
-<summary><b>Tests</b> · host, emulator soak</summary>
+### Tests
 
 #### Host tests
 
@@ -591,10 +596,7 @@ mock catalog -> fixture build with a local CA -> scripted input in PPSSPP -> com
 - Fixture builds are for local testing only
 - Neither replaces real PSP storage, WLAN and power-loss testing
 
-</details>
-
-<details>
-<summary><b>Icons and EBOOT media</b> · glyphs, ICON1, SND0</summary>
+### Icons and EBOOT media
 
 From the repository root:
 
