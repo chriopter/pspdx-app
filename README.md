@@ -1,8 +1,8 @@
 # PSPDX
 
-**PSP Download Index**
+**PSP Download Index** · [Standard](https://github.com/chriopter/pspdx) · [Catalog](https://github.com/chriopter/pspdx-catalog) · [Shelf](https://github.com/chriopter/pspdx-shelf)
 
-Install and update homebrew directly on your PlayStation Portable with PSPDX. [Standard](https://github.com/chriopter/pspdx) · [Catalog](https://github.com/chriopter/pspdx-catalog) · [Shelf](https://github.com/chriopter/pspdx-shelf)
+Install and update homebrew directly on your PlayStation Portable with PSPDX.
 
 - 📦 **Download & update** homebrew right on the PSP, no PC needed
 - 🧩 **Plugins too**: install, turn on and off, update
