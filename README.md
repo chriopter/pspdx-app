@@ -21,23 +21,13 @@ Install and update homebrew directly on your PlayStation Portable with PSPDX. [S
 2. Launch PSPDX and pick an app.
 3. Press **Cross** to install. Updates appear automatically.
 
-🎮 **PPSSPP:** extract to its Memory Stick directory; no extra font needed. **WPA2 requires ARK-5.**
+---
 
-### Browse and install
-
-- 🔎 **Find:** browse by category, tag or source. *Search* finds names, authors, tags and descriptions; **SELECT** sorts.
+- 🔎 **Find:** browse by category, tag or source; *Search* finds apps, **SELECT** sorts.
 - 📦 **Install:** **Cross** installs, **Circle** backgrounds, **Square** cancels.
 - 🛒 **Basket:** **Triangle** adds apps; *Download all* installs. Active downloads appear here.
 - 🌐 **Catalogs:** main and community lists included; add yours under the gear.
-
-### Updates and your files
-
-- 🔄 **Updates:** checks catalogs and GitHub at launch.
-- 💾 **Your files stay:** only shipped files are replaced; saves and settings stay.
-- 📝 **App records:** installed `.pspdx` files stay on the Memory Stick.
-
-### Settings and connections
-
+- 🔄 **Updates:** checks catalogs and GitHub at launch; only shipped files are replaced, saves and settings stay.
 - 🖥️ **Display:** 60 FPS; switch to 30 FPS under the wrench.
 - 🔗 **Tailscale:** key in `PSP/PSPDX/tunnel.txt` → **Tailscale** under the gear.
 - 🔌 **PSP Street:** choose *USB cable*; run the [USBNet](https://github.com/chriopter/pspkit-usbnet) gateway on your PC.
@@ -45,7 +35,9 @@ Install and update homebrew directly on your PlayStation Portable with PSPDX. [S
 <details>
 <summary><b>Setup details</b> · fonts, Tailscale, USBNet, network troubleshooting</summary>
 
-**Browsing:** *Search* is on the first page; **SELECT** sorts any list by newest or name. **Circle** keeps an installation downloading in the background. The first row under the wrench switches from 60 to a calmer 30 FPS.
+**Browsing:** browse by category, tag or source. *Search* on the first page finds names, authors, tags and descriptions; **SELECT** sorts any list by newest or name. **Circle** keeps an installation downloading in the background. The first row under the wrench switches from 60 to a calmer 30 FPS.
+
+**App records:** installed `.pspdx` files stay on the Memory Stick.
 
 **Updates:** at launch, PSPDX checks catalogs and asks GitHub about installed apps no catalog lists. Updates replace only files shipped in the release; saves and settings next to the EBOOT stay.
 
