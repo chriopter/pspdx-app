@@ -32,29 +32,6 @@ Install and update homebrew directly on your PlayStation Portable with PSPDX. [S
 - 🔗 **Tailscale:** key in `PSP/PSPDX/tunnel.txt` → **Tailscale** under the gear.
 - 🔌 **PSP Street:** choose *USB cable*; run the [USBNet](https://github.com/chriopter/pspkit-usbnet) gateway on your PC.
 
-<details>
-<summary><b>Setup details</b> · fonts, Tailscale, USBNet, network troubleshooting</summary>
-
-**Browsing:** browse by category, tag or source. *Search* on the first page finds names, authors, tags and descriptions; **SELECT** sorts any list by newest or name. **Circle** keeps an installation downloading in the background. The first row under the wrench switches from 60 to a calmer 30 FPS.
-
-**App records:** installed `.pspdx` files stay on the Memory Stick.
-
-**Updates:** at launch, PSPDX checks catalogs and asks GitHub about installed apps no catalog lists. Updates replace only files shipped in the release; saves and settings next to the EBOOT stay.
-
-PPSSPP: extract the same ZIP to the emulator's Memory Stick directory. PSPDX
-carries a free replacement font in itself, so no firmware font or debug
-override needs to be installed. A real PSP uses its firmware font first; a
-`font.pgf` beside the EBOOT, as releases up to 1.1.4 shipped it, is used
-before the carried one.
-
-**Tailscale:** put an auth key from the admin console (or the whole install command it shows) in `PSP/PSPDX/tunnel.txt`, then take the row **Tailscale** under the gear: the PSP joins the tailnet and the file is deleted. In a source's options, **Tailscale** on reaches it through the tunnel from any network. The row shows *On*; taking it again offers **Remove**.
-
-**No Wi-Fi (PSP Street):** at its first start PSPDX asks whether to connect via Wi-Fi or the USB cable. *USB cable* installs the [USBNet](https://github.com/chriopter/pspkit-usbnet) plugin the package carries and turns it on. Run its gateway on a PC, plug in the cable, and in the connection dialog choose [New Connection] → Scan → "Hi-Speed USB" the first time. The row **USBNet** under the gear asks again later. Its preview appears under the explanation on the right.
-
-**Network settings won’t open in PSPDX or XMB?** A clean reinstall of official firmware 6.61 followed by ARK-5 fixed this on an affected PSP Street. Back up your data and follow the installation guide for your model.
-
-</details>
-
 💬 **Issues?** [Tell us how it went](https://github.com/chriopter/pspdx-app/issues).
 
 📣 **Get listed:** [Open an issue](https://github.com/chriopter/pspdx-catalog/issues) with your repository URL.
