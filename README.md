@@ -17,31 +17,37 @@ Install and update homebrew directly on your PlayStation Portable with PSPDX. [S
 
 ## Quick start
 
-Extract `pspdx.zip` to your PSP, launch PSPDX, pick an app and press **Cross** to install. Browse by category, tag or source; updates appear automatically. WPA2 needs ARK-5.
+1. Extract `pspdx.zip` to your PSP.
+2. Launch PSPDX and pick an app.
+3. Press **Cross** to install. Updates appear automatically.
 
-**🎮 PPSSPP:** extract the same ZIP to the emulator's Memory Stick directory; no extra font needed.
+🎮 **PPSSPP:** extract to its Memory Stick directory; no extra font needed. **WPA2 requires ARK-5.**
 
 ### Browse and install
 
-- 🔎 **Find:** *Search* on the first page searches names, authors, tags and descriptions. **SELECT** sorts any list by newest or name.
-- 📦 **Install:** **Cross** installs, **Circle** keeps the download running in the background, **Square** cancels.
-- 🛒 **Basket:** **Triangle** adds apps, *Download all* installs them. Running downloads appear here too.
-- 🌐 **Catalogs:** the main catalog and a community list are included. Add your own under the gear.
+- 🔎 **Find:** browse by category, tag or source. *Search* finds names, authors, tags and descriptions; **SELECT** sorts.
+- 📦 **Install:** **Cross** installs, **Circle** backgrounds, **Square** cancels.
+- 🛒 **Basket:** **Triangle** adds apps; *Download all* installs. Active downloads appear here.
+- 🌐 **Catalogs:** main and community lists included; add yours under the gear.
 
 ### Updates and your files
 
-- 🔄 **Updates:** at launch, PSPDX checks catalogs and asks GitHub about installed apps no catalog lists.
-- 💾 **Your files stay:** updates replace only files shipped in the release; saves and settings next to the EBOOT stay.
-- 📝 **App records:** each installed app's `.pspdx` stays on the Memory Stick.
+- 🔄 **Updates:** checks catalogs and GitHub at launch.
+- 💾 **Your files stay:** only shipped files are replaced; saves and settings stay.
+- 📝 **App records:** installed `.pspdx` files stay on the Memory Stick.
 
 ### Settings and connections
 
-- 🖥️ **Display:** 60 FPS by default; the first row under the wrench switches to a calmer 30 FPS.
-- 🔗 **Tailscale:** put your auth key in `PSP/PSPDX/tunnel.txt`, then choose **Tailscale** under the gear.
-- 🔌 **No Wi-Fi (PSP Street):** choose *USB cable* at first start and run the [USBNet](https://github.com/chriopter/pspkit-usbnet) gateway on your PC.
+- 🖥️ **Display:** 60 FPS; switch to 30 FPS under the wrench.
+- 🔗 **Tailscale:** key in `PSP/PSPDX/tunnel.txt` → **Tailscale** under the gear.
+- 🔌 **PSP Street:** choose *USB cable*; run the [USBNet](https://github.com/chriopter/pspkit-usbnet) gateway on your PC.
 
 <details>
 <summary><b>Setup details</b> · fonts, Tailscale, USBNet, network troubleshooting</summary>
+
+**Browsing:** *Search* is on the first page; **SELECT** sorts any list by newest or name. **Circle** keeps an installation downloading in the background. The first row under the wrench switches from 60 to a calmer 30 FPS.
+
+**Updates:** at launch, PSPDX checks catalogs and asks GitHub about installed apps no catalog lists. Updates replace only files shipped in the release; saves and settings next to the EBOOT stay.
 
 PPSSPP: extract the same ZIP to the emulator's Memory Stick directory. PSPDX
 carries a free replacement font in itself, so no firmware font or debug
