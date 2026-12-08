@@ -15,18 +15,30 @@ Install and update homebrew directly on your PlayStation Portable with PSPDX. [S
 
 [▶ The tour in full quality](https://github.com/chriopter/pspdx-app/releases/download/v1.0.0/pspdx-tour.mp4)
 
-## How to use
+## Quick start
 
-Extract `pspdx.zip` to your PSP, start PSPDX and browse by category, tag or source. Updates appear on their own. WPA2 needs ARK-5.
+Extract `pspdx.zip` to your PSP, launch PSPDX, pick an app and press **Cross** to install. Browse by category, tag or source; updates appear automatically. WPA2 needs ARK-5.
 
-**PPSSPP:** extract the same ZIP to the emulator's Memory Stick directory; no extra font needed.
+**🎮 PPSSPP:** extract the same ZIP to the emulator's Memory Stick directory; no extra font needed.
 
-- **Install:** **Cross** on an app installs, **Circle** downloads in the background, **Square** cancels.
-- **Basket:** **Triangle** adds apps, *Download all* installs them. Running downloads appear here too.
-- **Find:** *Search* on the first page looks through names, authors, tags and descriptions; **SELECT** sorts any list by newest or name.
-- **Display:** 60 FPS by default; the first row under the wrench switches to a calmer 30 FPS.
-- **Tailscale:** add your auth key to `PSP/PSPDX/tunnel.txt`, then choose **Tailscale** under the gear.
-- **No Wi-Fi (PSP Street):** choose *USB cable* at first start and run the [USBNet](https://github.com/chriopter/pspkit-usbnet) gateway on your PC.
+### Browse and install
+
+- 🔎 **Find:** *Search* on the first page searches names, authors, tags and descriptions. **SELECT** sorts any list by newest or name.
+- 📦 **Install:** **Cross** installs, **Circle** keeps the download running in the background, **Square** cancels.
+- 🛒 **Basket:** **Triangle** adds apps, *Download all* installs them. Running downloads appear here too.
+- 🌐 **Catalogs:** the main catalog and a community list are included. Add your own under the gear.
+
+### Updates and your files
+
+- 🔄 **Updates:** at launch, PSPDX checks catalogs and asks GitHub about installed apps no catalog lists.
+- 💾 **Your files stay:** updates replace only files shipped in the release; saves and settings next to the EBOOT stay.
+- 📝 **App records:** each installed app's `.pspdx` stays on the Memory Stick.
+
+### Settings and connections
+
+- 🖥️ **Display:** 60 FPS by default; the first row under the wrench switches to a calmer 30 FPS.
+- 🔗 **Tailscale:** put your auth key in `PSP/PSPDX/tunnel.txt`, then choose **Tailscale** under the gear.
+- 🔌 **No Wi-Fi (PSP Street):** choose *USB cable* at first start and run the [USBNet](https://github.com/chriopter/pspkit-usbnet) gateway on your PC.
 
 <details>
 <summary><b>Setup details</b> · fonts, Tailscale, USBNet, network troubleshooting</summary>
@@ -45,16 +57,9 @@ before the carried one.
 
 </details>
 
-Issues? [Tell us how it went](https://github.com/chriopter/pspdx-app/issues).
+💬 **Issues?** [Tell us how it went](https://github.com/chriopter/pspdx-app/issues).
 
-**Get listed:** [Open an issue](https://github.com/chriopter/pspdx-catalog/issues) with your repository URL.
-
-## How it works
-
-- **Catalogs:** PSPDX comes with the main catalog and a community list. Add your own in the gear tab.
-- **Updates:** at start, PSPDX fetches the catalogs and asks GitHub about any app no catalog lists.
-- **Your files stay:** an update replaces only the files the release ships; saves and settings next to the EBOOT are kept.
-- **Memory:** every installed app's `.pspdx` stays on the Memory Stick.
+📣 **Get listed:** [Open an issue](https://github.com/chriopter/pspdx-catalog/issues) with your repository URL.
 
 ## Under the hood
 
