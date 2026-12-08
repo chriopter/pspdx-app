@@ -36,6 +36,8 @@ before the carried one.
 
 Issues? [Tell us how it went](https://github.com/chriopter/pspdx-app/issues).
 
+**Get listed:** [Open an issue](https://github.com/chriopter/pspdx-catalog/issues) with your repository URL.
+
 ## How it works
 
 - **Catalogs:** PSPDX comes with the main catalog and a community list. Add your own in the gear tab.
