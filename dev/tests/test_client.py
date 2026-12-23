@@ -1866,6 +1866,20 @@ class ClientTests(unittest.TestCase):
   for extra,fits in [(0,True),(1,False)]:
    self.gzip_catalog(dict(catalog,pad='x'*(room-base+extra)));r=self.run_client('fetch',VERBOSE=1)
    self.assertEqual('larger than' not in r.stderr,fits,r.stderr[-300:]);self.assertEqual('bytes gzipped' in r.stderr,fits)
+ def test_a_catalog_past_two_megabytes_asks_for_little_more_than_it_is(self):
+  # The buffer moves while the old one is held: with no block over 3 MB to be had, 2.3 MB of catalog still arrive. Where even that is too much, memory is what the log names.
+  self.fixtures();catalog=json.loads((self.root/'catalog.json').read_text());big=dict(catalog,pad='x'*2300000)
+  def tight(mb):
+   # run_client's, but for the sanitizer's own line about the block it did not give.
+   e=dict(os.environ,VERBOSE='1',ASAN_OPTIONS=f'detect_leaks=0:allocator_may_return_null=1:max_allocation_size_mb={mb}')
+   r=subprocess.run([BIN,'fetch'],cwd=self.root,env=e,capture_output=True,text=True);self.assertEqual(r.returncode,0,r.stderr[-600:]);self.assertNotIn('ERROR: AddressSanitizer',r.stderr);return r
+  for packed in (False,True):
+   with self.subTest(packed=packed):
+    self.gzip_catalog(big) if packed else self.write('catalog.json',big)
+    r=tight(3);self.assertNotIn('larger than',r.stderr);self.assertNotIn('no memory',r.stderr);self.assertIn(ID,r.stdout);self.assertEqual(json.loads(self.saved_catalog().read_text()),big)
+    self.write('catalog.json',catalog);(self.root/'catalog.json.gz').unlink(missing_ok=True);self.run_client('fetch')
+    self.gzip_catalog(big) if packed else self.write('catalog.json',big)
+    r=tight(2);self.assertIn('no memory for',r.stderr);self.assertIn(ID,r.stdout);self.assertNotIn('larger than',r.stderr)
  # --- what a catalog entry is held to (QA review B) ---
  def catalog_app(self):return json.loads((self.root/'catalog.json').read_text())
  def row(self,stdout,app_id=ID):return next((l.split(' ') for l in stdout.splitlines() if l.startswith(app_id+' ')),None)

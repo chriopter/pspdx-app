@@ -18,8 +18,12 @@ static int refuse(struct gunzip *g, const char *why) {
     return GUNZIP_CORRUPT;
 }
 
-/* Room for at least need bytes of text, the buffer doubling towards max.
-   0, or GUNZIP_FULL when max or memory says no. */
+/* Room for at least need bytes of text: the buffer doubles up to GROW_STEP and
+   goes on by GROW_STEP from there. While it moves the old one is still held,
+   and doubling two megabytes to four for a catalog that wants 2.3 asks for
+   more than the heap has left. GUNZIP_FULL when max says no, GUNZIP_NOMEM
+   when memory does. */
+#define GROW_STEP (512u * 1024u)
 static int grow(char **out, size_t *room, size_t max, size_t need) {
     if (need <= *room && *out)
         return GUNZIP_OK;
@@ -27,10 +31,12 @@ static int grow(char **out, size_t *room, size_t max, size_t need) {
         return GUNZIP_FULL;
     size_t cap = *room ? *room : 64 * 1024;
     while (cap < need)
-        cap = cap > max / 2 ? max : cap * 2;
+        cap += cap < GROW_STEP ? cap : GROW_STEP;
+    if (cap > max)
+        cap = max;
     char *bigger = realloc(*out, cap + 1);
     if (!bigger)
-        return GUNZIP_FULL;
+        return GUNZIP_NOMEM;
     *out = bigger;
     *room = cap;
     return GUNZIP_OK;
@@ -38,8 +44,9 @@ static int grow(char **out, size_t *room, size_t max, size_t need) {
 
 static int copy(const unsigned char *data, size_t len, char **out, size_t *room, size_t max,
                 size_t *out_len) {
-    if (grow(out, room, max, *out_len + len) != GUNZIP_OK)
-        return GUNZIP_FULL;
+    int rc = grow(out, room, max, *out_len + len);
+    if (rc != GUNZIP_OK)
+        return rc;
     memcpy(*out + *out_len, data, len);
     *out_len += len;
     return GUNZIP_OK;
@@ -65,8 +72,9 @@ static int pour(struct gunzip *g, const unsigned char *data, size_t len, char **
         int rc = inflate(&g->z, Z_NO_FLUSH);
         size_t made = before - g->z.avail_out;
         if (full && made) {
-            if (grow(out, room, max, *out_len + 1) != GUNZIP_OK)
-                return GUNZIP_FULL;
+            int grown = grow(out, room, max, *out_len + 1);
+            if (grown != GUNZIP_OK)
+                return grown;
             (*out)[(*out_len)++] = (char)spare;
         } else if (!full)
             *out_len += made;

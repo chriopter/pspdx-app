@@ -43,8 +43,9 @@ static void response_release(void) {
 }
 static int g_offline, g_force, parsing_cached;
 /* What the last answer was, for the line that says why nothing came:
-   one too big for the buffer above, and one that named no apps at all. */
-static int g_too_large, g_parsed_empty;
+   one too big for the buffer above, one the heap had no room for, and one
+   that named no apps at all. */
+static int g_too_large, g_no_memory, g_parsed_empty;
 /* What the fetch of all sources keeps of those answers: a source that went
    without because its catalog did not fit, which every later fetch_text
    would start over; and whether the source just fetched came from nothing
@@ -1454,6 +1455,8 @@ static int response_sink(void *ctx, const void *data, size_t len) {
                          &response_len);
     if (rc == GUNZIP_FULL)
         g_too_large = 1;
+    if (rc == GUNZIP_NOMEM)
+        g_no_memory = 1;
     return rc;
 }
 
@@ -1464,6 +1467,7 @@ static int fetch_text(const char *url, struct https_result *out) {
         return -1;
     response_len = 0;
     g_too_large = 0;
+    g_no_memory = 0;
     /* A catalog is JSON that GitHub Pages sends at a quarter of its size
        when asked, over a radio where every kilobyte is felt. Only a catalog
        asks: the switch goes off again after it, so a release ZIP, which
@@ -1485,6 +1489,8 @@ static int fetch_text(const char *url, struct https_result *out) {
         else if (g_too_large)
             logline("fetch: %s is larger than the %u KB there is room for", url,
                     (unsigned)(RESPONSE_MAX / 1024));
+        else if (g_no_memory)
+            logline("fetch: no memory for %s past %u KB", url, (unsigned)(response_len / 1024));
         else if (bad && r.status == 200 && (rc == 0 || g_gunzip.refused))
             logline("fetch: %s, %s", bad, url);
         else
@@ -1983,10 +1989,11 @@ static int fetch_source(struct catalog *catalog, int at, const char *url) {
     switch (sources_kind(url)) {
     case SOURCE_CATALOG:
         taken = take_cache(catalog, url, CACHE_LIVE_OR_SAVED);
-        if (taken < 0 && g_too_large)
+        if (taken < 0 && (g_too_large || g_no_memory))
             g_source_too_large = 1;
         if (taken < 0)
-            logline("source %d: catalog %s", at, g_too_large ? "too large" : "unreachable");
+            logline("source %d: catalog %s", at,
+                    g_too_large ? "too large" : g_no_memory ? "out of memory" : "unreachable");
         else
             logline("source %d: catalog, %d apps", at, taken);
         return taken;
@@ -1999,7 +2006,7 @@ static int fetch_source(struct catalog *catalog, int at, const char *url) {
         taken = take_cache(catalog, json, CACHE_LIVE);
         if (taken >= 0) return taken;
         /* Read before catalog.txt is asked for: that fetch starts over. */
-        int too_large = g_too_large, listed = 0;
+        int too_large = g_too_large, no_memory = g_no_memory, listed = 0;
         if (fetch_text(txt, NULL) == 0) {
             sources_parse_list(response, &list);
             if (list.count > 0) {
@@ -2015,10 +2022,11 @@ static int fetch_source(struct catalog *catalog, int at, const char *url) {
             }
         }
         taken = take_cache(catalog, json, CACHE_SAVED_ONLY);
-        if (taken < 0 && too_large)
+        if (taken < 0 && (too_large || no_memory))
             g_source_too_large = 1;
         logline("source %d: live catalog %s, saved snapshot %s", at,
-                too_large ? "too large" : "unavailable", taken >= 0 ? "used" : "missing");
+                too_large ? "too large" : no_memory ? "out of memory" : "unavailable",
+                taken >= 0 ? "used" : "missing");
         /* The list answered, and GitHub had nothing usable for any of its
            repositories: the source is there, its apps are not. */
         if (taken < 0 && listed) {
